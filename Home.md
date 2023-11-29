@@ -49,7 +49,7 @@ classDiagram
       -users: Map
       +add_user()
       +remove_user()
-      +broadcastMessage()
+      +check_timeout()
     }
 
     class User {
