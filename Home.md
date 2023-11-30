@@ -15,6 +15,57 @@ graph TD
     G --> Z[チャット終了]
 ```
 
+
+## シーケンス図
+### チャットルームの作成
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Server
+
+    Client->>Client: ユーザー名入力、
+    Client->>Client: チャットルーム名入力、
+    Client->>Server: TCP接続要求（ユーザー名、ルーム情報、リクエストコード）
+    Server->>Server: ユーザーとトークン生成
+    Server->>Server: チャットルームの生成
+    Server->>Client: TCP応答（トークン、ステータス）
+    Client->>Server: UDP接続要求（トークン）
+    Server->>Server: トークン検証とルームへの追加
+    Server->>Client: UDP応答（接続確認）
+    loop メッセージ交換
+        Client->>Server: UDPメッセージ送信
+        Server->>Client: UDPメッセージ中継
+    end
+    Client->>Server: チャット終了（切断要求）
+    Server->>Server: ユーザーとトークン削除
+```
+
+### チャットルーム参加
+
+```mermaid
+sequenceDiagram
+    participant Client
+    participant Server
+
+    Client->>Client: ユーザー名入力、
+    Client->>Client: チャットへ参加、
+    Client->>Client: 参加するルーム名の入力、
+    Client->>Server: TCP接続要求（ユーザー名、ルーム情報、リクエストコード）
+    Server->>Server: ユーザーとトークン生成
+    Server->>Server: チャットルームの生成
+    Server->>Client: TCP応答（トークン、ステータス）
+    Client->>Server: UDP接続要求（トークン）
+    Server->>Server: トークン検証とルームへの追加
+    Server->>Client: UDP応答（接続確認）
+    loop メッセージ交換
+        Client->>Server: UDPメッセージ送信
+        Server->>Client: UDPメッセージ中継
+    end
+    Client->>Server: チャット終了（切断要求）
+    Server->>Server: ユーザーとトークン削除
+```
+
 ## クラス図
 ```mermaid
 
