@@ -77,9 +77,9 @@ classDiagram
       -udp_socket: socket.socket
       -rooms: map
       +start()
-      +create_room
-      +assign_room
-      +create_user
+      +create_room()
+      +assign_room()
+      +create_user()
       +receiveMessages()
       +relay_message()
       +close()
